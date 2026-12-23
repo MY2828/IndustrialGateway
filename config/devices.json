@@ -1,0 +1,77 @@
+{
+  "gatewayId": "gw-upper-computer-01",
+  "devices": [
+    {
+      "id": "SIM-01",
+      "name": "模拟产线设备",
+      "protocol": "Simulated",
+      "enabled": true,
+      "intervalMs": 1000,
+      "units": {
+        "Temperature": "C",
+        "Pressure": "MPa",
+        "Vibration": "mm/s"
+      }
+    },
+    {
+      "id": "MB-TCP-01",
+      "name": "PLC-1 (Modbus TCP)",
+      "protocol": "ModbusTcp",
+      "enabled": false,
+      "intervalMs": 1000,
+      "host": "127.0.0.1",
+      "port": 502,
+      "slaveId": 1,
+      "registerStart": 0,
+      "registerCount": 4,
+      "units": {
+        "HR0": "C",
+        "HR1": "MPa"
+      }
+    },
+    {
+      "id": "MQTT-01",
+      "name": "遥测上报 (MQTT)",
+      "protocol": "Mqtt",
+      "enabled": false,
+      "intervalMs": 1000,
+      "host": "127.0.0.1",
+      "port": 1883,
+      "topic": "factory/#",
+      "mqttClientId": "IndustrialGateway-01"
+    },
+    {
+      "id": "OPC-01",
+      "name": "PLC-2 (OPC UA)",
+      "protocol": "OpcUa",
+      "enabled": false,
+      "intervalMs": 1000,
+      "host": "127.0.0.1",
+      "port": 4840,
+      "nodeIds": [
+        "ns=2;s=Temperature",
+        "ns=2;s=Pressure"
+      ],
+      "units": {
+        "Temperature": "C",
+        "Pressure": "MPa"
+      }
+    },
+    {
+      "id": "MB-RTU-01",
+      "name": "仪表-1 (Modbus RTU)",
+      "protocol": "ModbusRtu",
+      "enabled": false,
+      "intervalMs": 2000,
+      "serialPortName": "COM3",
+      "baudRate": 9600,
+      "slaveId": 1,
+      "registerStart": 0,
+      "registerCount": 4,
+      "units": {
+        "HR0": "C",
+        "HR1": "MPa"
+      }
+    }
+  ]
+}

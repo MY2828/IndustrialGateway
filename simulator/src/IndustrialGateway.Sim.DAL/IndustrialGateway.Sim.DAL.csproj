@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.Sim.DAL</RootNamespace>
+    <AssemblyName>IndustrialGateway.Sim.DAL</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Sim.Model\IndustrialGateway.Sim.Model.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,35 @@
+# Windows 容器模式：Docker Desktop 右下角切换为 "Switch to Windows containers"
+# SQL Server / Mosquitto 运行在宿主机或外部服务器，容器通过 host.docker.internal 访问。
+# 串口采集（Modbus RTU）需 --device 或宿主 COM 口映射，Windows 容器对串口透传支持有限，
+# 建议把串口采集程序留在 WinForms 上位机本机，采集结果经 MQTT 上报进网关。
+services:
+  collector:
+    build:
+      context: ../..
+      dockerfile: docker/windows/Dockerfile.collector
+    environment:
+      SQL__CONNECTIONSTRING: "Server=host.docker.internal,1433;Database=IndustrialGateway;User Id=sa;Password=Strong@Pass123;TrustServerCertificate=True;"
+      GATEWAY__DATA_DIR: 'C:\app\data'
+      GATEWAY__DEVICES_FILE: 'C:\app\devices.json'
+    volumes:
+      - gateway-data:C:\app\data
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: docker/windows/Dockerfile.api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - collector
+    environment:
+      SQL__CONNECTIONSTRING: "Server=host.docker.internal,1433;Database=IndustrialGateway;User Id=sa;Password=Strong@Pass123;TrustServerCertificate=True;"
+      GATEWAY__DATA_DIR: 'C:\app\data'
+      GATEWAY__DEVICES_FILE: 'C:\app\devices.json'
+    volumes:
+      - gateway-data:C:\app\data
+    restart: unless-stopped
+
+volumes:
+  gateway-data:

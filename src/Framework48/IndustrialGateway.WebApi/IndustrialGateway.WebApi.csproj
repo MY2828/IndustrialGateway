@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.WebApi</RootNamespace>
+    <AssemblyName>IndustrialGateway.WebApi</AssemblyName>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Model\IndustrialGateway.Model.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.DAL\IndustrialGateway.DAL.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.BLL\IndustrialGateway.BLL.csproj" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.OwinSelfHost" Version="5.2.9" />
+    <PackageReference Include="Microsoft.Owin.Host.HttpListener" Version="4.2.2" />
+  </ItemGroup>
+</Project>

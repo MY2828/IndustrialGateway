@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.CollectorService</RootNamespace>
+    <AssemblyName>IndustrialGateway.CollectorService</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Model\IndustrialGateway.Model.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.DAL\IndustrialGateway.DAL.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.BLL\IndustrialGateway.BLL.csproj" />
+  </ItemGroup>
+</Project>

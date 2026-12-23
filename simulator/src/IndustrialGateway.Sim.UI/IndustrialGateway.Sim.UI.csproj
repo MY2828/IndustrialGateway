@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.Sim.UI</RootNamespace>
+    <AssemblyName>IndustrialGateway.Sim.UI</AssemblyName>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Sim.Model\IndustrialGateway.Sim.Model.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.Sim.DAL\IndustrialGateway.Sim.DAL.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.Sim.BLL\IndustrialGateway.Sim.BLL.csproj" />
+  </ItemGroup>
+</Project>

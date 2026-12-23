@@ -1,0 +1,19 @@
+# escape=`
+FROM mcr.microsoft.com/dotnet/framework/sdk:4.8 AS build
+WORKDIR /src
+COPY config/devices.json ./config/
+COPY shared/ ./shared/
+COPY src/Framework48/ ./src/Framework48/
+RUN dotnet restore src/Framework48/IndustrialGateway.WebApi/IndustrialGateway.WebApi.csproj
+RUN dotnet publish src/Framework48/IndustrialGateway.WebApi/IndustrialGateway.WebApi.csproj `
+    -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/framework/runtime:4.8 AS final
+WORKDIR /app
+COPY --from=build /app/publish ./
+COPY config/devices.json ./devices.json
+ENV API__URLS=http://+:8080/ `
+    GATEWAY__DATA_DIR=C:\app\data `
+    GATEWAY__DEVICES_FILE=C:\app\devices.json
+EXPOSE 8080
+ENTRYPOINT ["C:\\app\\IndustrialGateway.WebApi.exe"]

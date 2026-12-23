@@ -1,0 +1,18 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY config/devices.json ./config/
+COPY shared/ ./shared/
+COPY src/Net8/ ./src/Net8/
+RUN dotnet publish src/Net8/IndustrialGateway.WebApi/IndustrialGateway.WebApi.csproj \
+    -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish ./
+COPY config/devices.json ./devices.json
+RUN mkdir -p /app/data
+ENV ASPNETCORE_URLS=http://+:8080 \
+    GATEWAY__DATA_DIR=/app/data \
+    GATEWAY__DEVICES_FILE=/app/devices.json
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "IndustrialGateway.WebApi.dll"]

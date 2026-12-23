@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.WebApi</RootNamespace>
+    <AssemblyName>IndustrialGateway.WebApi</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Model\IndustrialGateway.Model.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.DAL\IndustrialGateway.DAL.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.BLL\IndustrialGateway.BLL.csproj" />
+  </ItemGroup>
+</Project>

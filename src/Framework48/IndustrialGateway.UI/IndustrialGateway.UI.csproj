@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <CodePage>65001</CodePage>
+    <RootNamespace>IndustrialGateway.UI</RootNamespace>
+    <AssemblyName>IndustrialGateway.UI</AssemblyName>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IndustrialGateway.Model\IndustrialGateway.Model.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.DAL\IndustrialGateway.DAL.csproj" />
+    <ProjectReference Include="..\IndustrialGateway.BLL\IndustrialGateway.BLL.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY config/devices.json ./config/
+COPY shared/ ./shared/
+COPY src/Net8/ ./src/Net8/
+RUN dotnet publish src/Net8/IndustrialGateway.CollectorService/IndustrialGateway.CollectorService.csproj \
+    -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish ./
+COPY config/devices.json ./devices.json
+RUN mkdir -p /app/data
+ENV GATEWAY__DATA_DIR=/app/data \
+    GATEWAY__DEVICES_FILE=/app/devices.json \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+ENTRYPOINT ["dotnet", "IndustrialGateway.CollectorService.dll"]
